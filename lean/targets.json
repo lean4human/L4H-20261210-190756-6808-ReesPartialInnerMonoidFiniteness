@@ -9,5 +9,38 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-190756-6808-ReesPartialInnerMonoidFiniteness",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Determine when $\\operatorname{Inn}(S)$ is finitely generated or finitely presented. Prove the following four criteria for every choice of $G,I,\\Lambda,P$ satisfying the assumptions.\n\n- In the ordinary monoid signature, $\\operatorname{Inn}(S)$ is finitely generated if and only if $I$ and $\\Lambda$ are finite and $H$ is finitely generated as a group.\n- In the inverse monoid signature, $\\operatorname{Inn}(S)$ is finitely generated if and only if $I$ and $\\Lambda$ are finite and $H$ is finitely generated as a group.\n- In the ordinary monoid signature, $\\operatorname{Inn}(S)$ is finitely presented if and only if $I$ and $\\Lambda$ are finite and $H$ is finitely presented as a group.\n- In the inverse monoid signature, $\\operatorname{Inn}(S)$ is finitely presented if and only if $I$ and $\\Lambda$ are finite and $H$ is finitely presented as a group.\n\nOrdinary monoid generation uses multiplication and the identity, and ordinary monoid presentation uses finitely many generators and word equations. In the inverse monoid signature, generation also closes under inversion and presentations use finitely many generators and term equations in multiplication, identity and inversion, modulo the inverse monoid laws.",
+          "title": "Finiteness of the partial inner automorphism monoid of a Rees matrix semigroup",
+          "value": "The criteria characterize finite generation and finite presentation in both signatures by the index sets and the central quotient of the group, for arbitrary sandwich matrices."
+        },
+        "zh": {
+          "statement": "确定 $\\operatorname{Inn}(S)$ 何时有限生成、何时有限呈示。对满足假设的任意 $G,I,\\Lambda,P$，证明以下四个判据。\n\n- 在普通幺半群意义下，$\\operatorname{Inn}(S)$ 有限生成，当且仅当 $I$ 和 $\\Lambda$ 都是有限集，且 $H$ 作为群有限生成。\n- 在逆幺半群意义下，$\\operatorname{Inn}(S)$ 有限生成，当且仅当 $I$ 和 $\\Lambda$ 都是有限集，且 $H$ 作为群有限生成。\n- 在普通幺半群意义下，$\\operatorname{Inn}(S)$ 有限呈示，当且仅当 $I$ 和 $\\Lambda$ 都是有限集，且 $H$ 作为群有限呈示。\n- 在逆幺半群意义下，$\\operatorname{Inn}(S)$ 有限呈示，当且仅当 $I$ 和 $\\Lambda$ 都是有限集，且 $H$ 作为群有限呈示。\n\n普通幺半群的生成使用乘法和单位元，有限呈示使用有限个生成元与字等式。逆幺半群生成还要求对取逆运算封闭，有限呈示使用有限个生成元及乘法、单位元和取逆构成的项等式，并商去逆幺半群公理。",
+          "title": "Rees 矩阵半群的部分内自同构幺半群的有限性",
+          "value": "这些判据针对任意夹心矩阵，分别以指标集和群的中心商刻画两个运算体系下的有限生成与有限呈示。"
+        }
+      },
+      "source": {
+        "authors": [
+          "João Araújo",
+          "Wolfram Bentz",
+          "Michael Kinyon",
+          "Janusz Konieczny",
+          "António Malheiro",
+          "Valentin Mercier"
+        ],
+        "locator": "§7, Problem 7.4, second question (finite generation and finite presentability), printed and PDF p. 24.",
+        "path": "README.md",
+        "prior_credit": "The paper credits the anonymous referee with the question. Theorem 4.2 describes the block maps. The four cited Trureturing declarations at the pinned revision give both directions of all four finiteness criteria.",
+        "revision": "e4e11723712521b063c38981d4bd946138c91381",
+        "sha256": "a0def463bbba2698e75061be57b7eefb5a8c65544000f3e0b848a887b8c9cadb"
+      },
+      "state": "preparing",
+      "target_digest": "4009521d92b92fc30b3ecbd3f66163d3989abcf4136a878dca2ee723c38dd79c"
+    }
+  }
 }
