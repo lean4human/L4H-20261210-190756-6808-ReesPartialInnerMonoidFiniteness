@@ -24,6 +24,30 @@
           "value": "这些判据针对任意夹心矩阵，分别以指标集和群的中心商刻画两个运算体系下的有限生成与有限呈示。"
         }
       },
+      "review": {
+        "boundary_cases": "A singleton S gives the identity alone. One block with nontrivial G gives H with zero adjoined, even when H is trivial. With multiple blocks the total identity and empty map are distinct from block arrows. Finite generation in the inverse signature has the same finite support restriction because taking inverses merely swaps endpoints.",
+        "correspondence": {
+          "conclusion": "There are four biconditionals, one for each pair of property and signature. The two generation criteria use group finite generation of H, and the two presentation criteria use group finite presentation of H.",
+          "correspondence": "Admin revision 2 agrees with context revision 2. The manuscript and Lean file match their commit-addressed remote bytes. The Target.lean SHA-256 agrees with context and the administrative Lean statement equals that file. https://github.com/lean4human/L4H-20261210-190756-6808-ReesPartialInnerMonoidFiniteness/blob/e4e11723712521b063c38981d4bd946138c91381/README.md https://github.com/lean4human/L4H-20261210-190756-6808-ReesPartialInnerMonoidFiniteness/blob/e4e11723712521b063c38981d4bd946138c91381/lean/targets/proposition/Target.lean",
+          "definitions": "The Rees product, identity convention, domain uvx=x=xuv, graph of vxu, application-order composition and inversion agree with the source. Relations restrict to graphs of partial bijections by closure, and the group quotient is G/Z(G). https://arxiv.org/pdf/2605.00041v1#page=2 https://arxiv.org/pdf/2605.00041v1#page=3 https://arxiv.org/pdf/2605.00041v1#page=4 https://arxiv.org/pdf/2605.00041v1#page=5 https://arxiv.org/pdf/2605.00041v1#page=7 https://arxiv.org/pdf/2605.00041v1#page=8",
+          "hypotheses": "The outer binders require a group G and nonempty I and Λ, and allow every function P from Λ and I into G. The finite index conditions occur on the right of each equivalence. The English and Chinese formulas, group and index assumptions, and signature conventions convey the same statements.",
+          "reviewer": "site-review-6NvB87Vrd0-WxdVgdRZpFI83f5pfFmGb0vsJkr_uw-A",
+          "scope": "The review covers the finiteness question of Problem 7.4. The isomorphism question in the first sentence and the Rees 0-matrix question in Problem 7.5 are separate questions. The paper provides the question and block maps, and the pinned Lean declarations supply the four criteria. https://arxiv.org/pdf/2605.00041v1#page=24 https://github.com/the-omega-institute/trureturing/blob/5f1bb01d92f79c036c93b564d2a7931573620ef4/Problems/araujo-2026-rees-partial-inner-finiteness.md",
+          "source_statement": "The second question of Problem 7.4 asks about finite generation and finite presentability of Inn(S) for Rees matrix semigroups. Both the printed and PDF page numbers of arXiv v1 are 24. The preceding paragraph attributes the questions to the referee. https://arxiv.org/pdf/2605.00041v1#page=24"
+        },
+        "dependencies": "The target imports Mathlib. Its definitions align with the graph or partial-equivalence model, the finite word congruence, the inverse term congruence, and the four fixed biconditionals. The review compared the texts and pinned declarations. https://github.com/the-omega-institute/trureturing/blob/5f1bb01d92f79c036c93b564d2a7931573620ef4/D5/S0/Certificates/Algebra/ReesPartialInnerFiniteness.lean#L151-L160 https://github.com/the-omega-institute/trureturing/blob/5f1bb01d92f79c036c93b564d2a7931573620ef4/D5/S0/Certificates/Algebra/ReesPartialInnerFiniteness.lean#L165-L191 https://github.com/the-omega-institute/trureturing/blob/5f1bb01d92f79c036c93b564d2a7931573620ef4/D5/S0/Certificates/Algebra/ReesPartialInnerFiniteness.lean#L195-L212 https://github.com/the-omega-institute/trureturing/blob/5f1bb01d92f79c036c93b564d2a7931573620ef4/D5/S0/Certificates/Algebra/ReesBrandtInversePresentation.lean#L547-L557",
+        "domains": "Independent nonempty row and column types, an arbitrary group and any group-valued matrix. In the case where S is already a monoid, its existing identity realizes the code's none multiplier.",
+        "evidence": {
+          "audit_sha256": "d84e1adf35c609dd737a9abce7e1e17dd9bcb5e858833a295a0c4c6085985380",
+          "owner_pull_request": 1,
+          "proposal_sha256": "90e887b596b845396eb539490568f14088aebcdbd921738142c3c27f9fd98171"
+        },
+        "nonvacuity": "For I of size two, Λ a singleton and G the symmetric group S3, H is the nontrivial finite group S3. Both sides hold for every P. For infinitely many rows, one column and the trivial group the label group is trivial and the row condition fails. A finite generating set and its inverses have finite block support, so generation and hence presentation fail in either signature.",
+        "preparer": "site-publication-e4e11723712521b063c38981d4bd946138c91381",
+        "reviewer": "site-review-6NvB87Vrd0-WxdVgdRZpFI83f5pfFmGb0vsJkr_uw-A",
+        "source_sha256": "a0def463bbba2698e75061be57b7eefb5a8c65544000f3e0b848a887b8c9cadb",
+        "target_digest": "4009521d92b92fc30b3ecbd3f66163d3989abcf4136a878dca2ee723c38dd79c"
+      },
       "source": {
         "authors": [
           "João Araújo",
@@ -39,7 +63,7 @@
         "revision": "e4e11723712521b063c38981d4bd946138c91381",
         "sha256": "a0def463bbba2698e75061be57b7eefb5a8c65544000f3e0b848a887b8c9cadb"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "4009521d92b92fc30b3ecbd3f66163d3989abcf4136a878dca2ee723c38dd79c"
     }
   }
