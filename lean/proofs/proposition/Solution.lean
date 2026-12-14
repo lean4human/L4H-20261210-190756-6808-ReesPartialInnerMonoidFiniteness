@@ -5,11 +5,8 @@ import D5.S0.Certificates.Algebra.ReesBrandtInversePresentation
 
 open D5.S0.Certificates.Algebra.ReesPartialInner
 
-section
-
-variable {I Λ G : Type*} [Group G]
-
-private noncomputable def reesEquiv (P : Λ → I → G) : WishReesElt I Λ G ≃ Rees P where
+private noncomputable def reesEquiv {I : Type*} {Λ : Type*} {G : Type*} [Group G]
+    (P : Λ → I → G) : WishReesElt I Λ G ≃ Rees P where
   toFun x := ⟨(x.row, x.col), x.entry⟩
   invFun x := ⟨x.block.1, x.block.2, x.entry⟩
   left_inv x := by cases x; rfl
@@ -23,7 +20,8 @@ private theorem relation_ext {X : Type*} {f g : WishReesRelation X}
   cases hg
   rfl
 
-private noncomputable def graphHom (P : Λ → I → G) :
+private noncomputable def graphHom {I : Type*} {Λ : Type*} {G : Type*} [Group G]
+    (P : Λ → I → G) :
     PartialMaps (Rees P) →* WishReesRelation (WishReesElt I Λ G) where
   toFun f := ⟨fun x y => f.map (reesEquiv P x) = some (reesEquiv P y)⟩
   map_one' := by
@@ -45,7 +43,8 @@ private noncomputable def graphHom (P : Λ → I → G) :
     · rintro ⟨y, hy, hz⟩
       exact ⟨reesEquiv P y, hy, hz⟩
 
-private theorem graphHom_injective (P : Λ → I → G) : Function.Injective (graphHom P) := by
+private theorem graphHom_injective {I : Type*} {Λ : Type*} {G : Type*} [Group G]
+    (P : Λ → I → G) : Function.Injective (graphHom P) := by
   intro f g h
   have hmap : f.map = g.map := by
     apply PEquiv.ext
@@ -60,32 +59,39 @@ private theorem graphHom_injective (P : Λ → I → G) : Function.Injective (gr
   cases hmap
   rfl
 
-private theorem graph_reverse {P : Λ → I → G} (f : PartialMaps (Rees P)) :
+private theorem graph_reverse {I : Type*} {Λ : Type*} {G : Type*} [Group G]
+    {P : Λ → I → G} (f : PartialMaps (Rees P)) :
     graphHom P ⟨f.map.symm⟩ = wishReesReverse (graphHom P f) := by
   apply relation_ext
   intro x y
   exact PEquiv.eq_some_iff f.map
 
-private noncomputable def reesLeft {P : Λ → I → G} (u : WithOne (Rees P)) (x : Rees P) : Rees P :=
+private noncomputable def reesLeft {I : Type*} {Λ : Type*} {G : Type*} [Group G]
+    {P : Λ → I → G} (u : WithOne (Rees P)) (x : Rees P) : Rees P :=
   WithOne.recOneCoe x (· * x) u
 
-private noncomputable def reesRight {P : Λ → I → G} (x : Rees P) (u : WithOne (Rees P)) : Rees P :=
+private noncomputable def reesRight {I : Type*} {Λ : Type*} {G : Type*} [Group G]
+    {P : Λ → I → G} (x : Rees P) (u : WithOne (Rees P)) : Rees P :=
   WithOne.recOneCoe x (x * ·) u
 
-private theorem coe_reesLeft {P : Λ → I → G} (u : WithOne (Rees P)) (x : Rees P) :
+private theorem coe_reesLeft {I : Type*} {Λ : Type*} {G : Type*} [Group G]
+    {P : Λ → I → G} (u : WithOne (Rees P)) (x : Rees P) :
     (↑(reesLeft u x) : WithOne (Rees P)) = u * ↑x := by
   cases u <;> rfl
 
-private theorem coe_reesRight {P : Λ → I → G} (x : Rees P) (u : WithOne (Rees P)) :
+private theorem coe_reesRight {I : Type*} {Λ : Type*} {G : Type*} [Group G]
+    {P : Λ → I → G} (x : Rees P) (u : WithOne (Rees P)) :
     (↑(reesRight x u) : WithOne (Rees P)) = ↑x * u := by
   cases u <;> rfl
 
-private noncomputable def SameAction (P : Λ → I → G) (a : WithOne (Rees P))
+private noncomputable def SameAction {I : Type*} {Λ : Type*} {G : Type*} [Group G]
+    (P : Λ → I → G) (a : WithOne (Rees P))
     (u : Option (WishReesElt I Λ G)) : Prop :=
   (∀ x, reesLeft a (reesEquiv P x) = reesEquiv P (wishReesLeft P u x)) ∧
   (∀ x, reesRight (reesEquiv P x) a = reesEquiv P (wishReesRight P x u))
 
-private theorem generator_graph {P : Λ → I → G}
+private theorem generator_graph {I : Type*} {Λ : Type*} {G : Type*} [Group G]
+    {P : Λ → I → G}
     {a b : WithOne (Rees P)} {u v : Option (WishReesElt I Λ G)}
     (ha : SameAction P a u) (hb : SameAction P b v) :
     graphHom P (generator a b) = wishReesGenerator P u v := by
@@ -127,7 +133,8 @@ private theorem generator_graph {P : Λ → I → G}
     · rintro ⟨hleft, hright, _⟩
       exact (h (hd.mpr ⟨hleft, hright⟩)).elim
 
-private theorem exists_targetParam {P : Λ → I → G} (a : WithOne (Rees P)) :
+private theorem exists_targetParam {I : Type*} {Λ : Type*} {G : Type*} [Group G]
+    {P : Λ → I → G} (a : WithOne (Rees P)) :
     ∃ u, SameAction P a u := by
   cases a with
   | one => exact ⟨none, fun _ => rfl, fun _ => rfl⟩
@@ -135,10 +142,9 @@ private theorem exists_targetParam {P : Λ → I → G} (a : WithOne (Rees P)) :
     obtain ⟨x, rfl⟩ := (reesEquiv P).surjective a
     exact ⟨some x, fun _ => rfl, fun _ => rfl⟩
 
-variable [Nonempty I] [Nonempty Λ]
-
 /-- In the single-block case the Rees carrier itself has a two-sided unit. -/
-private theorem localUnit_action (P : Λ → I → G) [Subsingleton (I × Λ)] :
+private theorem localUnit_action {I : Type*} {Λ : Type*} {G : Type*} [Group G]
+    [Nonempty I] [Nonempty Λ] (P : Λ → I → G) [Subsingleton (I × Λ)] :
     ∃ e : Rees P, (∀ x, e * x = x) ∧ (∀ x, x * e = x) := by
   let i := Classical.choice ‹Nonempty I›
   let j := Classical.choice ‹Nonempty Λ›
@@ -154,7 +160,8 @@ private theorem localUnit_action (P : Λ → I → G) [Subsingleton (I × Λ)] :
     change Rees.mk (P := P) (i, j) (entry * P j i * (P j i)⁻¹) = Rees.mk (i, j) entry
     rw [mul_assoc, mul_inv_cancel, mul_one]
 
-private theorem exists_sourceParam (P : Λ → I → G) (u : Option (WishReesElt I Λ G)) :
+private theorem exists_sourceParam {I : Type*} {Λ : Type*} {G : Type*} [Group G]
+    [Nonempty I] [Nonempty Λ] (P : Λ → I → G) (u : Option (WishReesElt I Λ G)) :
     ∃ a, IsConjugator (P := P) a ∧ SameAction P a u := by
   cases u with
   | some x => exact ⟨↑(reesEquiv P x), Or.inl WithOne.coe_ne_one, fun _ => rfl, fun _ => rfl⟩
@@ -165,11 +172,13 @@ private theorem exists_sourceParam (P : Λ → I → G) (u : Option (WishReesElt
         fun x => hr (reesEquiv P x)⟩
     · exact ⟨1, Or.inr hn, fun _ => rfl, fun _ => rfl⟩
 
-private noncomputable def innGraphHom (P : Λ → I → G) :
+private noncomputable def innGraphHom {I : Type*} {Λ : Type*} {G : Type*} [Group G]
+    [Nonempty I] [Nonempty Λ] (P : Λ → I → G) :
     Inn P →* WishReesRelation (WishReesElt I Λ G) :=
   (graphHom P).comp (Inn P).subtype
 
-private theorem graph_range (P : Λ → I → G) :
+private theorem graph_range {I : Type*} {Λ : Type*} {G : Type*} [Group G]
+    [Nonempty I] [Nonempty Λ] (P : Λ → I → G) :
     MonoidHom.mrange (innGraphHom P) = wishReesInn P := by
   apply le_antisymm
   · have hmem (f : PartialMaps (Rees P)) (hf : f ∈ Inn P) :
@@ -206,13 +215,15 @@ private theorem graph_range (P : Λ → I → G) :
       obtain ⟨g, rfl⟩ := hf
       exact ⟨g⁻¹, graph_reverse g.val⟩
 
-private noncomputable def innEquiv (P : Λ → I → G) : Inn P ≃* ↥(wishReesInn P) :=
+private noncomputable def innEquiv {I : Type*} {Λ : Type*} {G : Type*} [Group G]
+    [Nonempty I] [Nonempty Λ] (P : Λ → I → G) : Inn P ≃* ↥(wishReesInn P) :=
   (MulEquiv.ofBijective (innGraphHom P).mrangeRestrict
     ⟨fun _ _ h => Subtype.ext (graphHom_injective P (congrArg Subtype.val h)),
       MonoidHom.mrangeRestrict_surjective _⟩).trans
     (MulEquiv.submonoidCongr (graph_range P))
 
-private theorem innEquiv_inv (P : Λ → I → G) (f : Inn P) :
+private theorem innEquiv_inv {I : Type*} {Λ : Type*} {G : Type*} [Group G]
+    [Nonempty I] [Nonempty Λ] (P : Λ → I → G) (f : Inn P) :
     innEquiv P f⁻¹ = (innEquiv P f)⁻¹ := by
   apply Subtype.ext
   exact graph_reverse f.val
@@ -246,24 +257,22 @@ open private InverseTerm.setoid in InverseTerm.Presentation
 open private InverseTerm.Rel in InverseTerm.setoid
 open private InverseTerm.Law in InverseTerm.Rel.law
 
-variable {A : Type*}
-
-private noncomputable def translateTerm : WishReesTerm A → InverseTerm A
+private noncomputable def translateTerm {A : Type*} : WishReesTerm A → InverseTerm A
   | .gen a => .gen a
   | .unit => .unit
   | .prod x y => .prod (translateTerm x) (translateTerm y)
   | .reverse x => .reverse (translateTerm x)
 
-private noncomputable def restoreTerm : InverseTerm A → WishReesTerm A
+private noncomputable def restoreTerm {A : Type*} : InverseTerm A → WishReesTerm A
   | .gen a => .gen a
   | .unit => .unit
   | .prod x y => .prod (restoreTerm x) (restoreTerm y)
   | .reverse x => .reverse (restoreTerm x)
 
-private theorem restore_translate (x : WishReesTerm A) : restoreTerm (translateTerm x) = x := by
+private theorem restore_translate {A : Type*} (x : WishReesTerm A) : restoreTerm (translateTerm x) = x := by
   induction x <;> simp [translateTerm, restoreTerm, *]
 
-private theorem translate_restore (x : InverseTerm A) : translateTerm (restoreTerm x) = x := by
+private theorem translate_restore {A : Type*} (x : InverseTerm A) : translateTerm (restoreTerm x) = x := by
   induction x <;> simp [translateTerm, restoreTerm, *]
 
 private noncomputable def termEquiv (A : Type*) : WishReesTerm A ≃ InverseTerm A where
@@ -276,11 +285,11 @@ private noncomputable def termPairEquiv (A : Type*) :
     WishReesTerm A × WishReesTerm A ≃ InverseTerm A × InverseTerm A :=
   (termEquiv A).prodCongr (termEquiv A)
 
-private noncomputable def translateRelations (R : Set (WishReesTerm A × WishReesTerm A)) :
+private noncomputable def translateRelations {A : Type*} (R : Set (WishReesTerm A × WishReesTerm A)) :
     Set (InverseTerm A × InverseTerm A) :=
   termPairEquiv A '' R
 
-private theorem translateDerivation {R : Set (WishReesTerm A × WishReesTerm A)}
+private theorem translateDerivation {A : Type*} {R : Set (WishReesTerm A × WishReesTerm A)}
     {x y : WishReesTerm A} (h : WishReesTermRel R x y) :
     InverseTerm.Rel (translateRelations R) (translateTerm x) (translateTerm y) := by
   induction h with
@@ -302,7 +311,7 @@ private theorem translateDerivation {R : Set (WishReesTerm A × WishReesTerm A)}
   | prod _ _ ih ih' => exact InverseTerm.Rel.prod ih ih'
   | reverse _ ih => exact InverseTerm.Rel.reverse ih
 
-private theorem restoreDerivation {R : Set (WishReesTerm A × WishReesTerm A)}
+private theorem restoreDerivation {A : Type*} {R : Set (WishReesTerm A × WishReesTerm A)}
     {x y : InverseTerm A} (h : InverseTerm.Rel (translateRelations R) x y) :
     WishReesTermRel R (restoreTerm x) (restoreTerm y) := by
   induction h with
@@ -329,7 +338,7 @@ private theorem restoreDerivation {R : Set (WishReesTerm A × WishReesTerm A)}
   | prod _ _ ih ih' => exact WishReesTermRel.prod ih ih'
   | reverse _ ih => exact WishReesTermRel.reverse ih
 
-private noncomputable def presentationEquiv (R : Set (WishReesTerm A × WishReesTerm A)) :
+private noncomputable def presentationEquiv {A : Type*} (R : Set (WishReesTerm A × WishReesTerm A)) :
     WishReesPresentation R ≃* InverseTerm.Presentation (translateRelations R) := by
   let e : WishReesPresentation R ≃ InverseTerm.Presentation (translateRelations R) :=
     Quotient.congr (termEquiv A) (fun x y => by
@@ -375,8 +384,6 @@ private theorem wishpool_solution_proof.{u, v, w} : wishpool_target_prop.{u, v, 
       (MonoidFinitePresentation.congr e).symm
     exact hp.trans (inn_fp_iff P)
   · exact (inversePresentation_iff e).trans (inn_inverse_fp_iff P)
-
-end
 
 theorem wishpool_solution.{u_1, u_2, u_3} : wishpool_target_prop.{u_1, u_2, u_3} :=
   wishpool_solution_proof.{u_1, u_2, u_3}
