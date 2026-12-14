@@ -5,6 +5,8 @@ import D5.S0.Certificates.Algebra.ReesBrandtInversePresentation
 
 open D5.S0.Certificates.Algebra.ReesPartialInner
 
+section
+
 variable {I Λ G : Type*} [Group G]
 
 private noncomputable def reesEquiv (P : Λ → I → G) : WishReesElt I Λ G ≃ Rees P where
@@ -359,7 +361,7 @@ private theorem inversePresentation_iff {M N : Type*} [Monoid M] [Inv M]
       exact f
     exact ⟨A, hA, R, hS.image _, ⟨(presentationEquiv R).trans (g.trans e)⟩⟩
 
-theorem wishpool_solution : wishpool_target_prop := by
+private theorem wishpool_solution_proof.{u, v, w} : wishpool_target_prop.{u, v, w} := by
   intro I Λ G _ _ _ P
   let e := innEquiv P
   have he (f : Inn P) : e f⁻¹ = (e f)⁻¹ := innEquiv_inv P f
@@ -373,3 +375,8 @@ theorem wishpool_solution : wishpool_target_prop := by
       (MonoidFinitePresentation.congr e).symm
     exact hp.trans (inn_fp_iff P)
   · exact (inversePresentation_iff e).trans (inn_inverse_fp_iff P)
+
+end
+
+theorem wishpool_solution.{u_1, u_2, u_3} : wishpool_target_prop.{u_1, u_2, u_3} :=
+  wishpool_solution_proof.{u_1, u_2, u_3}
