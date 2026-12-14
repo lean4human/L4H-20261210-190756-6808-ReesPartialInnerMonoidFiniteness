@@ -119,7 +119,11 @@ private theorem generator_graph {P : Λ → I → G}
     · rintro ⟨_, _, rfl⟩
       rfl
   · rw [if_neg h]
-    exact ⟨fun hxy => by cases hxy, fun hxy => (h (hd.mpr ⟨hxy.1, hxy.2.1⟩)).elim⟩
+    constructor
+    · intro hxy
+      cases hxy
+    · rintro ⟨hleft, hright, _⟩
+      exact (h (hd.mpr ⟨hleft, hright⟩)).elim
 
 private theorem exists_targetParam {P : Λ → I → G} (a : WithOne (Rees P)) :
     ∃ u, SameAction P a u := by
@@ -164,7 +168,7 @@ private noncomputable def innGraphHom (P : Λ → I → G) :
   (graphHom P).comp (Inn P).subtype
 
 private theorem graph_range (P : Λ → I → G) :
-    (innGraphHom P).mrange = wishReesInn P := by
+    MonoidHom.mrange (innGraphHom P) = wishReesInn P := by
   apply le_antisymm
   · have hmem (f : PartialMaps (Rees P)) (hf : f ∈ Inn P) :
         graphHom P f ∈ wishReesInn P := by
@@ -188,14 +192,14 @@ private theorem graph_range (P : Λ → I → G) :
   · intro f hf
     change WishReesInnMember P f at hf
     induction hf with
-    | unit => exact (innGraphHom P).mrange.one_mem
+    | unit => exact (MonoidHom.mrange (innGraphHom P)).one_mem
     | generator u v =>
       obtain ⟨a, ha, hau⟩ := exists_sourceParam P u
       obtain ⟨b, hb, hbv⟩ := exists_sourceParam P v
       have hm : generator a b ∈ Inn P :=
         Submonoid.subset_closure ⟨a, b, ha, hb, rfl⟩
       exact ⟨⟨generator a b, hm⟩, generator_graph hau hbv⟩
-    | mul _ _ hf hg => exact (innGraphHom P).mrange.mul_mem hf hg
+    | mul _ _ hf hg => exact (MonoidHom.mrange (innGraphHom P)).mul_mem hf hg
     | reverse _ hf =>
       obtain ⟨g, rfl⟩ := hf
       exact ⟨g⁻¹, graph_reverse g.val⟩
